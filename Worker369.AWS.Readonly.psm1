@@ -1,4 +1,4 @@
-#using namespace Worker369.AWS.Readonly
+#using namespace Worker369.AWS.Readonly.Readonly.Readonly
 
 $model_files        = "$PSScriptRoot/model/*.ps1"
 $function_files     = "$PSScriptRoot/function/*.ps1"
@@ -43,6 +43,12 @@ Export-ModuleMember -Alias @(
     # ---------------------------------------------------------------------------------------------------------------- #
     'ec2_show',                         # Show-Ec2
     'ec2_console',                      # Get-Ec2SystemLog
+
+    # ---------------------------------------------------------------------------------------------------------------- #
+    # ELB
+    # ---------------------------------------------------------------------------------------------------------------- #
+    'elb_show',                         # Show-Elb
+    'tg_show',                          # Show-ElbTargetGroup
 
     # ---------------------------------------------------------------------------------------------------------------- #
     # ENI
@@ -102,6 +108,10 @@ Export-ModuleMember -Alias @(
     #'nacl_add',                         # New-NetworkAcl
     #'nacl_rn',                          # Rename-NetworkAcl
     #'nacl_rm',                          # Remove-NetworkAcl
+    'nacl_default',                     # Set-DefaultNetworkAcl
+    'nacl_default?',                    # Get-DefaultNetworkAcl
+    'nacl_default_clear',               # Clear-DefaultNetworkAcl
+    'naclr_show',                       # Show-NetworkAclRule
 
     # ---------------------------------------------------------------------------------------------------------------- #
     # Route 53
@@ -152,6 +162,7 @@ Export-ModuleMember -Alias @(
     #'sg_cp',                            # Copy-SecurityGroup
     #'sg_rn',                            # Rename-SecurityGroup
     #'sg_rm',                            # Remove-SecurityGroup
+    'sg_resolve',                       # Resolve-SecurityGroup
     'sg_default',                       # Set-DefaultSecurityGroup
     'sg_default?',                      # Get-DefaultSecurityGroup
     'sgr_show',                         # Show-SecuriryGroupRule
