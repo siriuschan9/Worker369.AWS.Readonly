@@ -148,10 +148,10 @@ function Show-NetworkAclRule
         FromPort = {
             $_is_icmp   = $null -ne $_.IcmpTypeCode
             $_from_port = $_is_icmp ? $_.IcmpTypeCode.Type : ($_.PortRange.From ?? -1)
-            Worker369.AWS.Readonly.FromPort]::new($_from_port, $_is_icmp)
+            [Worker369.AWS.Readonly.FromPort]::new($_from_port, $_is_icmp)
         }
         IpProtocol = {
-            Worker369.AWS.Readonly.IPProtocol]::FromNumber($_.Protocol)
+            [Worker369.AWS.Readonly.IPProtocol]::FromNumber($_.Protocol)
         }
         IpVersion = {
             $_.Ipv6CidrBlock ? 'IPv6' : 'IPv4'
@@ -165,7 +165,7 @@ function Show-NetworkAclRule
         ToPort = {
             $_is_icmp = $null -ne $_.IcmpTypeCode
             $_to_port = $_is_icmp ? $_.IcmpTypeCode.Code : ($_.PortRange.To ?? -1)
-            Worker369.AWS.Readonly.ToPort]::new($_to_port, $_is_icmp)
+            [Worker369.AWS.Readonly.ToPort]::new($_to_port, $_is_icmp)
         }
     }
 

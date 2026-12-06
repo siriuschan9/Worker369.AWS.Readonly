@@ -105,7 +105,7 @@ function Get-ResourceString
                     | Where-Object Key -eq 'Name' `
                     | Select-Object -ExpandProperty Value
             }
-            Worker369.AWS.Readonly.ResourceString]::new($_resource_id, $_resource_name, $_format, $_plain_text)
+            [Worker369.AWS.Readonly.ResourceString]::new($_resource_id, $_resource_name, $_format, $_plain_text)
         }
         catch
         {
