@@ -1,6 +1,6 @@
 using System;
 
-namespace Worker369.AWS.Readonly;
+namespace Worker369.AWS;
 
 public readonly struct IpProtocol : IComparable, IComparable<IpProtocol>
 {

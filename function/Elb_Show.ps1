@@ -88,10 +88,14 @@ function Show-Elb
             }
         }
         Listener = {
-            $_listener_lookup[$_.LoadBalancerArn] | ForEach-Object {
+            if ($_.Type -eq 'gateway') {
+                return $_dash
+            }
+            $_results = $_listener_lookup[$_.LoadBalancerArn] | ForEach-Object {
                 $_has_tls = $null -ne $_.SslPolicy
                 $_has_tls ? "$($_.Protocol):$($_.Port) - $($_.SslPolicy)" : "$($_.Protocol):$($_.Port)"
             }
+            $_results ?? $_dash
         }
         NetworkInterface = {
             $_eni_lookup[$_.EniDescription] |
@@ -119,13 +123,14 @@ function Show-Elb
             }
         }
         Scheme = {
-            $_.Scheme
+            $_.Scheme ?? $_dash
         }
         SecurityGroup = {
-            $_.SecurityGroups | ForEach-Object {
+            $_results = $_.SecurityGroups | Where-Object { $null -ne $_ } | ForEach-Object {
                 $_sg_lookup[$_] |
                 Get-ResourceString -IdPropertyName 'GroupId' -NamePropertyName 'GroupName' -PlainText:$_plain_text
             }
+            $_results ?? $_dash
         }
         Type = {
             $_.Type
@@ -145,7 +150,7 @@ function Show-Elb
         # Fetch ELB information.
         Write-Message -Progress $_cmdlet_name 'Fetching ELB information.'
         $_elb_list = Get-ELB2LoadBalancer -Verbose:$false | ForEach-Object {
-            $_part1 = $_.Type -eq 'application' ? 'ELB app' : $_.Type -eq 'network' ? 'net' : 'gwy'
+            $_part1 = $_.Type -eq 'application' ? 'ELB app' : $_.Type -eq 'network' ? 'ELB net' : 'ELB gwy'
             $_part2 = $_.LoadBalancerName
             $_part3 = $_.LoadBalancerArn -split '/' | Select-Object -Last 1
             $_ | Add-Member EniDescription "$($_part1)/$($_part2)/$($_part3)"
@@ -187,9 +192,11 @@ function Show-Elb
             # Fetch WAF.
             Write-Message -Progress $_cmdlet_name 'Fetching WAF attachments.'
             $_waf_lookup = @{}
-            $_elb_list | ForEach-Object {
-                $_waf_lookup[$_.LoadBalancerArn] = `
-                    Get-WAF2WebACLForResource -Verbose:$false $_.LoadBalancerArn
+            $_elb_list | Where-Object Type -eq 'application' | ForEach-Object {
+                $_elb = $_
+                $_waf_lookup[$_.LoadBalancerArn] = Invoke-AwsApi {
+                    Get-WAF2WebACLForResource -Verbose:$false $_elb.LoadBalancerArn
+                }  
             }
             # Fetch security groups.
             Write-Message -Progress $_cmdlet_name 'Fetching security groups.'

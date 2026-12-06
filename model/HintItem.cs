@@ -1,7 +1,7 @@
 using System;
 using System.Management.Automation;
 
-namespace Worker369.AWS.Readonly;
+namespace Worker369.AWS;
 
 public class HintItem : IComparable, IComparable<HintItem>
 {

@@ -41,7 +41,7 @@ To sort by Resource ID, set [ResourceString]::SortByName = $false
 function Get-ResourceString
 {
     [CmdletBinding(DefaultParameterSetName = 'NameTag')]
-    [OutputType([Worker369.AWS.Readonly.ResourceString])] # Must be fully qualified - not sure why.
+    [OutputType([Worker369.AWS.ResourceString])] # Must be fully qualified - not sure why.
     param (
         [Parameter(ValueFromPipeline)]
         [Object]
@@ -60,7 +60,7 @@ function Get-ResourceString
         $NamePropertyName,
 
         [Parameter()]
-        [Worker369.AWS.Readonly.ResourceStringFormat]
+        [Worker369.AWS.ResourceStringFormat]
         $StringFormat,
 
         [Parameter()]
@@ -105,7 +105,7 @@ function Get-ResourceString
                     | Where-Object Key -eq 'Name' `
                     | Select-Object -ExpandProperty Value
             }
-            [Worker369.AWS.Readonly.ResourceString]::new($_resource_id, $_resource_name, $_format, $_plain_text)
+            [Worker369.AWS.ResourceString]::new($_resource_id, $_resource_name, $_format, $_plain_text)
         }
         catch
         {
