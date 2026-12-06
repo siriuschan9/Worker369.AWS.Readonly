@@ -98,10 +98,17 @@ FunctionsToExport = @(
     # ---------------------------------------------------------------------------------------------------------------- #
     # Utilities
     # ---------------------------------------------------------------------------------------------------------------- #
+    'ForEach-AwsAccount',               # aws_foreach                       #
     'Get-HintItem',                                                         # Consider to remove if released.
     'Get-QueryDefinition',                                                  # Consider to remove if released.
     'Get-ResourceString',                                                   # Consider to remove if released.
     #'New-TagSpecification',                                                 # Consider to remove if released.
+    'Invoke-AwsApi',                                                        # Handles rate limiting.
+
+    # ---------------------------------------------------------------------------------------------------------------- #
+    # ACM
+    # ---------------------------------------------------------------------------------------------------------------- #
+    'Show-AcmCertificate'               # acm_cert_show
 
     # ---------------------------------------------------------------------------------------------------------------- #
     # AWS Organization
@@ -254,11 +261,13 @@ FunctionsToExport = @(
     'Get-DefaultSecurityGroup',         # sg_default?                   # What is the shell's current security group
     'Set-DefaultSecurityGroup',         # sg_default                    # Sets the shell's current security group
     'Show-SecurityGroupRule',           # sgr_show
+    'Get-SecurityGroupRuleExpression'   # sgr_expr
+    #'Add-SecurityGroupRule',            # sgr_add
 
     # ---------------------------------------------------------------------------------------------------------------- #
     # SES
     # ---------------------------------------------------------------------------------------------------------------- #
-    #'Send-SesMailMessage',              # ses_send
+    'Send-SesMailMessage',              # ses_send
 
     # ---------------------------------------------------------------------------------------------------------------- #
     # SSM

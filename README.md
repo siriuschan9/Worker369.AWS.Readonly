@@ -1,4 +1,4 @@
-# Worker369.AWS.Readonly.Readonly
+# Worker369.AWS.Readonly
 
 - This is a collection of cmdlets and tools that I have developed to support my own work on the AWS platform.
 
